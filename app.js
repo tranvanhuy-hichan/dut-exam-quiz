@@ -224,7 +224,7 @@ function render() {
   const [r, a] = route();
   const s = S.session;
   document.body.classList.toggle('running', r === 'run');
-  strictSync(r === 'run' && !!s && S.settings.strict);
+  strictSync(r === 'run' && !!s && s.type === 'exam' && S.settings.strict);
   let html, active = r;
   if (r === 'run') {
     if (!s) return go('#/');
@@ -471,7 +471,7 @@ function vSettings() {
       <div class="field"><span class="lbl">Chủ đề</span><div class="tabs" style="align-self:flex-start">${th.map(([k, l]) => `<button class="tab ${st.theme === k ? 'on' : ''}" data-a="theme" data-t="${k}">${l}</button>`).join('')}</div></div>
       <div class="switch"><div><b>Xáo trộn đáp án</b><div class="muted sm">Áp dụng cho phiên mới</div></div><button class="tg ${st.shuffle ? 'on' : ''}" data-a="tg-shuffle" role="switch" aria-checked="${st.shuffle}" aria-label="Xáo trộn đáp án"></button></div>
       <div class="switch"><div><b>Âm thanh</b><div class="muted sm">Tiếng đúng / sai khi chọn đáp án</div></div><button class="tg ${st.sound ? 'on' : ''}" data-a="tg-sound" role="switch" aria-checked="${st.sound}" aria-label="Âm thanh"></button></div>
-      <div class="switch"><div><b>Chế độ nghiêm túc</b><div class="muted sm">Khi bắt đầu làm bài: toàn màn hình, viền đỏ; rời chuột khỏi màn hình hoặc chuyển tab sẽ bị tính vi phạm</div></div><button class="tg ${st.strict ? 'on' : ''}" data-a="tg" data-k="strict" role="switch" aria-checked="${st.strict}" aria-label="Chế độ nghiêm túc"></button></div>
+      <div class="switch"><div><b>Chế độ nghiêm túc</b><div class="muted sm">Chỉ áp dụng cho Thi thử. Khi bắt đầu làm bài: toàn màn hình, viền đỏ; rời chuột khỏi màn hình hoặc chuyển tab sẽ bị tính vi phạm</div></div><button class="tg ${st.strict ? 'on' : ''}" data-a="tg" data-k="strict" role="switch" aria-checked="${st.strict}" aria-label="Chế độ nghiêm túc"></button></div>
       <div class="switch"><div><b>Điểm đạt</b><div class="muted sm">Thang điểm 10</div></div><input id="sp" type="number" min="1" max="10" step="0.5" value="${st.pass}" style="width:80px"></div></div>
       <div class="card"><h2>Dữ liệu</h2><p class="muted sm" style="margin-bottom:16px">Tiến độ được lưu trong trình duyệt của bạn. Hãy xuất file để sao lưu hoặc chuyển sang thiết bị khác.</p>
       <div class="row"><button class="btn" data-a="export">${ic('dl', 16)} Xuất tiến độ</button><button class="btn" data-a="import">${ic('ul', 16)} Nhập tiến độ</button><button class="btn dng" data-a="reset">${ic('trash', 16)} Xoá toàn bộ</button></div>
@@ -565,7 +565,7 @@ function runView(s) {
     <div class="ttl">${ic(exam ? 'timer' : 'book')}<span class="lb">${exam ? 'Thi thử' : esc(s.title || 'Luyện tập')}</span></div>
     <div class="prog" role="progressbar" aria-valuenow="${done}" aria-valuemax="${s.qids.length}"><i style="width:${(exam ? done : checkedN) / s.qids.length * 100}%"></i></div>
     ${exam && !s.limit ? '' : `<div class="timer" id="tm" title="${exam ? 'Thời gian còn lại' : 'Thời gian đã luyện tập'}">${ic('clock', 16)}<span id="tmv">--:--</span></div>`}
-    ${S.settings.strict ? `<span class="viol" id="viol" title="Số lần vi phạm (rời chuột / rời tab / thoát toàn màn hình)">${ic('alert', 14)}<b id="violn">${s.viol || 0}</b>/${MAX_VIOL}</span>` : ''}
+    ${S.settings.strict && s.type === 'exam' ? `<span class="viol" id="viol" title="Số lần vi phạm (rời chuột / rời tab / thoát toàn màn hình)">${ic('alert', 14)}<b id="violn">${s.viol || 0}</b>/${MAX_VIOL}</span>` : ''}
     <button class="btn sm ghost" data-a="exit-run" title="Thoát, tiến độ vẫn được lưu">Thoát</button>
     <button class="btn pri sm" data-a="finish">${exam ? 'Nộp bài' : 'Kết thúc'}</button></div></div>
   <div class="page" style="padding-top:22px"><div class="run">
@@ -690,7 +690,7 @@ function lockCheck() {
 ['keydown', 'keyup', 'keypress', 'contextmenu'].forEach(t => document.addEventListener(t, e => { if ((S.lockUntil || 0) > Date.now()) { e.preventDefault(); e.stopImmediatePropagation(); } }, true));
 
 /* ---------- actions ---------- */
-function startSession(sess) { S.session = sess; save(); if (S.settings.strict) enterFs(); go('#/run'); }
+function startSession(sess) { S.session = sess; save(); if (S.settings.strict && sess.type === 'exam') enterFs(); go('#/run'); }
 const A = {
   'strict-go': () => enterFs().then(strictGate),
   menu: () => { const m = $('#msheet'); if (!m) return; m.hidden = !m.hidden; const b = $('.bn.mid'); if (b) b.setAttribute('aria-expanded', String(!m.hidden)); },
