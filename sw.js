@@ -1,5 +1,5 @@
 /* Service worker: dùng được offline. Đổi CACHE khi cần buộc làm mới toàn bộ. */
-const CACHE = 'onthi-20261212c';
+const CACHE = 'onthi-20261213a';
 const CORE = [
  "./",
  "index.html",
@@ -19,6 +19,7 @@ const CORE = [
  "courses/web/dups.js",
  "courses/web/review.js",
  "courses/web/review2.js",
+ "courses/web/review3.js",
  "courses/web/tips.js",
  "courses/cloud/assets/img/q31.png",
  "courses/cloud/assets/img/q47.png",

@@ -8,6 +8,6 @@ window.COURSES = {
   web: {
     id: 'web', name: 'Công nghệ web', short: 'Công nghệ web', app: 'WebExam', icon: 'code',
     key: 'webexam.v1',
-    files: ['courses/web/data.js', 'courses/web/review.js', 'courses/web/review2.js', 'courses/web/tips.js', 'courses/web/dups.js']
+    files: ['courses/web/data.js', 'courses/web/review.js', 'courses/web/review2.js', 'courses/web/review3.js', 'courses/web/tips.js', 'courses/web/dups.js']
   }
 };
