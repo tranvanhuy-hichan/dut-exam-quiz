@@ -69,7 +69,7 @@ const P = {
 const ic = (n, s) => `<svg viewBox="0 0 24 24"${s ? ` style="width:${s}px;height:${s}px"` : ''}>${P[n]}</svg>`;
 
 /* ---------- state ---------- */
-const DEF = () => ({ stats: {}, flags: {}, history: [], session: null,
+const DEF = () => ({ stats: {}, flags: {}, history: [], examUsed: {}, session: null,
   settings: { theme: 'auto', shuffle: true, examCount: 50, examMin: 60, pass: 5, sound: true, step: 15, examSort: true, examBal: true, strict: true } });
 function load() {
   try {
@@ -172,6 +172,7 @@ function finalize(s) {
     if (isRight(q, a)) correct++;
     if (s.type === 'exam' && a.length) record(id, isRight(q, a));
   });
+  if (s.type === 'exam') { S.examUsed = S.examUsed || {}; s.qids.forEach(id => { S.examUsed[id] = 1; }); }
   s.correct = correct; s.answered = answered;
   s.score = +(correct / s.qids.length * 10).toFixed(2);
   s.pass = S.settings.pass;
@@ -384,7 +385,7 @@ function vExam() {
       <div class="switch"><div><b>Phân bổ đều theo chủ đề</b><div class="muted sm">Mỗi chủ đề có số câu gần bằng nhau trong đề (tắt = ngẫu nhiên hoàn toàn)</div></div><button class="tg ${st.examBal ? 'on' : ''}" data-a="tg" data-k="examBal" role="switch" aria-checked="${st.examBal}" aria-label="Phân bổ đều"></button></div>
       <div class="switch"><div><b>Sắp câu từ dễ đến khó</b><div class="muted sm">Làm câu dễ trước để lấy điểm chắc, câu khó để sau</div></div><button class="tg ${st.examSort ? 'on' : ''}" data-a="tg" data-k="examSort" role="switch" aria-checked="${st.examSort}" aria-label="Sắp dễ đến khó"></button></div>
       <div class="switch"><div><b>Xáo trộn đáp án</b><div class="muted sm">Thứ tự A–D thay đổi ở mỗi lần làm</div></div><button class="tg ${st.shuffle ? 'on' : ''}" data-a="tg-shuffle" role="switch" aria-checked="${st.shuffle}" aria-label="Xáo trộn đáp án"></button></div></div>
-      <div class="card"><h2>${ic('alert')} Quy chế</h2><ul class="rules"><li>Đề gồm câu hỏi chọn ngẫu nhiên từ ${TSEL.size ? TSEL.size + ' chủ đề đã chọn' : 'toàn bộ ngân hàng'} (${max} câu).</li><li>Kết quả có thống kê từng chủ đề để biết phần nào cần ôn.</li><li>Có thể đánh dấu câu và quay lại chỉnh sửa tới khi nộp.</li><li>Hết giờ bài thi sẽ tự động nộp.</li><li>Điểm đạt: từ ${st.pass}/10.</li><li>Tiến độ được lưu — tải lại trang không mất bài.</li></ul>
+      <div class="card"><h2>${ic('alert')} Quy chế</h2><ul class="rules"><li>Đề gồm câu hỏi chọn ngẫu nhiên từ ${TSEL.size ? TSEL.size + ' chủ đề đã chọn' : 'toàn bộ ngân hàng'} (${max} câu).</li><li>Kết quả có thống kê từng chủ đề để biết phần nào cần ôn.</li><li>Có thể đánh dấu câu và quay lại chỉnh sửa tới khi nộp.</li><li>Hết giờ bài thi sẽ tự động nộp.</li><li>Điểm đạt: từ ${st.pass}/10.</li><li>Câu đã thi sẽ không xuất hiện lại cho tới khi thi hết cả ${TSEL.size ? 'các chủ đề đã chọn' : 'ngân hàng'} (còn ${scoped().filter(q => !(S.examUsed || {})[q.id]).length}/${max} câu chưa thi).</li><li>Tiến độ được lưu — tải lại trang không mất bài.</li></ul>
         <button class="btn pri lg" style="width:100%;margin-top:18px" data-a="start-exam">${ic('play')} Bắt đầu làm bài</button></div></div>`);
 }
 
@@ -719,7 +720,19 @@ const A = {
     const cnt = clamp(parseInt($('#ec').value) || 50, 1, pool.length), min = clamp(parseInt($('#em').value) || 60, 5, 300);
     S.settings.examCount = cnt; S.settings.examMin = min; save();
     if (S.session && !(await confirmBox({ title: 'Thay thế phiên đang làm?', text: 'Bài làm dở hiện tại sẽ bị xoá.', ok: 'Bắt đầu mới', danger: true }))) return;
-    let ids = S.settings.examBal ? pickBalanced(pool, cnt) : shuf(pool.map(q => q.id)).slice(0, cnt);
+    // Câu đã thi ở các lần trước không xuất hiện lại cho tới khi cả phạm vi đã được thi hết.
+    S.examUsed = S.examUsed || {};
+    const fresh = pool.filter(q => !S.examUsed[q.id]);
+    const pick = (src, n) => S.settings.examBal ? pickBalanced(src, n) : shuf(src.map(q => q.id)).slice(0, n);
+    let ids;
+    if (fresh.length >= cnt) ids = pick(fresh, cnt);
+    else {
+      const must = fresh.map(q => q.id);
+      pool.forEach(q => { delete S.examUsed[q.id]; }); // đã thi hết → đặt lại vòng mới
+      ids = must.concat(pick(pool.filter(q => !must.includes(q.id)), cnt - must.length));
+      toast('Đã thi hết các câu — bắt đầu vòng mới');
+    }
+    save();
     if (S.settings.examSort) ids = byDiff(ids);
     startSession(newSession('exam', ids, min * 60));
   },
