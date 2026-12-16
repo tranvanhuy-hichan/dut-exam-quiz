@@ -1,0 +1,122 @@
+/* Bổ sung 100 câu (id 242+) -> tổng 300 câu: mỗi chủ đề thêm 20 câu. */
+(function () {
+  const N = [
+    // ---- tq (20)
+    ['tq', 'Trong mô hình trách nhiệm chia sẻ (shared responsibility), nhà cung cấp đám mây công cộng luôn chịu trách nhiệm về phần nào?', ['Dữ liệu của khách hàng', 'Bảo mật cơ sở hạ tầng vật lý và trung tâm dữ liệu', 'Cấu hình tài khoản người dùng', 'Mật khẩu của nhân viên khách hàng'], [1], 'Nhà cung cấp bảo vệ “của đám mây”; khách hàng bảo vệ những gì họ đặt “trong đám mây”.'],
+    ['tq', 'SLA (Service Level Agreement) là gì?', ['Cam kết mức độ dịch vụ như thời gian hoạt động, hỗ trợ giữa nhà cung cấp và khách hàng', 'Một loại máy ảo', 'Giao thức mạng', 'Công cụ sao lưu'], [0], 'SLA nêu rõ độ sẵn sàng (ví dụ 99,9%), bồi thường khi vi phạm.'],
+    ['tq', 'Độ sẵn sàng 99,99% (“bốn số chín”) tương ứng thời gian ngừng hoạt động tối đa khoảng bao nhiêu mỗi năm?', ['Khoảng 52 phút', 'Khoảng 8,8 giờ', 'Khoảng 3,65 ngày', 'Khoảng 5 giây'], [0], '0,01% của một năm ≈ 52,6 phút.'],
+    ['tq', 'Tính chất “truy cập mạng rộng” (broad network access) nghĩa là?', ['Dịch vụ truy cập qua mạng bằng nhiều loại thiết bị (laptop, điện thoại…)', 'Chỉ truy cập trong mạng LAN', 'Mạng có băng thông không giới hạn', 'Chỉ dùng cáp quang'], [0], 'Một trong 5 đặc tính của NIST: dịch vụ có thể truy cập chuẩn qua mạng từ nhiều nền tảng client.'],
+    ['tq', 'Resource pooling (gộp tài nguyên) có nghĩa là?', ['Mỗi khách hàng có phần cứng riêng', 'Tài nguyên của nhà cung cấp được dùng chung và cấp phát động cho nhiều khách hàng', 'Gộp nhiều ổ đĩa thành một', 'Chỉ dùng một máy chủ'], [1], 'Mô hình multi-tenant: tài nguyên vật lý/ảo được cấp phát và thu hồi theo nhu cầu.'],
+    ['tq', 'FaaS (Function as a Service) khác IaaS ở điểm nào?', ['FaaS yêu cầu quản lý HĐH', 'FaaS chạy từng hàm theo sự kiện, không quản lý máy chủ', 'FaaS chỉ dành cho lưu trữ', 'Không khác'], [1], 'AWS Lambda, Azure Functions là ví dụ FaaS (một dạng serverless).'],
+    ['tq', 'Khái niệm “Edge computing” là gì?', ['Xử lý dữ liệu gần nguồn phát sinh dữ liệu để giảm độ trễ', 'Lưu trữ dữ liệu ở trung tâm xa nhất', 'Công nghệ ảo hoá GPU', 'Phần mềm diệt virus'], [0], 'Edge đưa tính toán ra gần thiết bị/người dùng, hữu ích cho IoT và ứng dụng thời gian thực.'],
+    ['tq', 'Đám mây đa nhà cung cấp (multi-cloud) là gì?', ['Dùng dịch vụ của hai hay nhiều nhà cung cấp đám mây', 'Một nhà cung cấp với nhiều vùng', 'Nhiều máy ảo trên một máy chủ', 'Đám mây không có nhà cung cấp'], [0], 'Multi-cloud giúp giảm lock-in và tăng khả năng chịu lỗi, nhưng quản lý phức tạp hơn.'],
+    ['tq', 'Lợi ích nào dưới đây là của “elasticity” thay vì “scalability” thuần tuý?', ['Tự động tăng và giảm tài nguyên theo tải', 'Hệ thống chịu được tải lớn hơn khi nâng cấp thủ công', 'Giảm số người dùng', 'Tăng dung lượng ổ cứng cố định'], [0], 'Elasticity nhấn mạnh co giãn tự động hai chiều, tránh lãng phí khi tải giảm.'],
+    ['tq', 'CapEx và OpEx khác nhau như thế nào?', ['CapEx là chi phí đầu tư ban đầu cho tài sản; OpEx là chi phí vận hành định kỳ', 'CapEx là chi phí hằng tháng; OpEx là mua phần cứng', 'Hai khái niệm giống nhau', 'CapEx chỉ áp dụng cho phần mềm'], [0], 'Đám mây công cộng chuyển chi phí từ CapEx sang OpEx.'],
+    ['tq', 'Colocation (thuê chỗ đặt máy chủ) khác IaaS ở điểm nào?', ['Khách hàng tự mang và quản lý phần cứng của mình đặt trong trung tâm dữ liệu', 'Nhà cung cấp cấp máy ảo', 'Chỉ cho thuê phần mềm', 'Không có điện và mạng'], [0], 'Colocation chỉ thuê không gian, điện, làm mát và mạng; phần cứng thuộc khách hàng.'],
+    ['tq', 'Dịch vụ nào sau đây là ví dụ của DBaaS?', ['Amazon RDS', 'Amazon EC2', 'Amazon VPC', 'AWS IAM'], [0], 'RDS là cơ sở dữ liệu quan hệ được quản lý, nhà cung cấp lo vá lỗi và sao lưu.'],
+    ['tq', 'Disaster Recovery (DR) trong đám mây nhằm mục đích gì?', ['Khôi phục hệ thống và dữ liệu sau sự cố nghiêm trọng', 'Tăng tốc mạng', 'Giảm số người dùng', 'Mã hoá mật khẩu'], [0], 'Dùng bản sao ở vùng/region khác để đạt RTO và RPO mong muốn.'],
+    ['tq', 'RPO (Recovery Point Objective) là gì?', ['Lượng dữ liệu tối đa có thể chấp nhận mất tính theo thời gian', 'Thời gian tối đa để khôi phục dịch vụ', 'Chi phí khôi phục', 'Số máy chủ dự phòng'], [0], 'RPO tính theo thời gian giữa hai bản sao lưu; RTO là thời gian khôi phục.'],
+    ['tq', 'RTO (Recovery Time Objective) là gì?', ['Thời gian tối đa cho phép để khôi phục dịch vụ sau sự cố', 'Lượng dữ liệu bị mất', 'Tốc độ mạng', 'Thời hạn hợp đồng'], [0], 'RTO càng nhỏ thì yêu cầu hạ tầng dự phòng càng đắt.'],
+    ['tq', 'Mô hình triển khai nào do một tổ chức duy nhất sử dụng, có thể đặt tại chỗ hoặc do bên thứ ba lưu trữ?', ['Đám mây riêng', 'Đám mây công cộng', 'Đám mây cộng đồng', 'Edge'], [0], 'Private cloud dành riêng cho một tổ chức, kiểm soát cao hơn.'],
+    ['tq', 'Tính năng “đo lường dịch vụ” (measured service) giúp gì?', ['Theo dõi, kiểm soát và tính phí theo mức dùng thực tế', 'Tăng tốc CPU', 'Xoá dữ liệu cũ', 'Chặn truy cập'], [0], 'Việc đo lường minh bạch cho cả nhà cung cấp và khách hàng.'],
+    ['tq', 'Lý do nào khiến doanh nghiệp chọn đám mây? (Chọn 2 đáp án đúng)', ['Triển khai nhanh, không cần mua phần cứng ban đầu', 'Dễ mở rộng theo nhu cầu', 'Chắc chắn rẻ hơn trong mọi trường hợp', 'Không cần quản trị gì'], [0, 1], 'Đám mây không phải lúc nào cũng rẻ hơn, và vẫn cần quản trị cấu hình, bảo mật.'],
+    ['tq', 'Đâu là ví dụ của PaaS?', ['Google App Engine', 'Gmail', 'Dropbox', 'Zoom'], [0], 'App Engine, Heroku, Elastic Beanstalk cung cấp nền tảng triển khai ứng dụng.'],
+    ['tq', 'Thuật ngữ “Region” và “Availability Zone” trong đám mây công cộng thể hiện điều gì?', ['Region là khu vực địa lý gồm nhiều AZ; AZ là một hay nhiều trung tâm dữ liệu độc lập', 'AZ gồm nhiều region', 'Hai thuật ngữ đồng nghĩa', 'Region chỉ là một máy chủ'], [0], 'Triển khai nhiều AZ giúp chịu lỗi trong một region.'],
+
+    // ---- ao (20)
+    ['ao', 'Ảo hoá toàn phần (full virtualization) có đặc điểm nào?', ['HĐH khách chạy không cần sửa đổi', 'HĐH khách phải sửa đổi nhân', 'Không dùng hypervisor', 'Chỉ chạy Linux'], [0], 'Para-virtualization mới cần sửa HĐH khách để gọi hypercall.'],
+    ['ao', 'Công nghệ Intel VT-x và AMD-V có tác dụng gì?', ['Hỗ trợ ảo hoá bằng phần cứng cho CPU', 'Tăng dung lượng RAM', 'Mã hoá ổ đĩa', 'Tăng băng thông mạng'], [0], 'Cần bật trong BIOS/UEFI để KVM, Hyper-V chạy hiệu quả.'],
+    ['ao', 'Snapshot của máy ảo dùng để làm gì?', ['Lưu trạng thái tại một thời điểm để có thể quay lại', 'Tăng RAM', 'Xoá máy ảo', 'Nhân bản mạng'], [0], 'Snapshot không thay thế sao lưu đầy đủ.'],
+    ['ao', 'Live migration (vMotion) cho phép làm gì?', ['Di chuyển máy ảo đang chạy giữa các máy chủ vật lý mà gần như không gián đoạn', 'Cài lại HĐH', 'Tắt máy ảo để sao chép', 'Thay đổi phần cứng'], [0], 'Cần lưu trữ dùng chung hoặc sao chép bộ nhớ; hữu ích khi bảo trì máy chủ.'],
+    ['ao', 'Thành phần OpenStack nào quản lý lưu trữ khối (block storage)?', ['Cinder', 'Swift', 'Nova', 'Keystone'], [0], 'Cinder cung cấp volume gắn vào máy ảo; Swift là lưu trữ đối tượng.'],
+    ['ao', 'Keystone trong OpenStack đảm nhiệm vai trò gì?', ['Xác thực và quản lý danh tính, dịch vụ', 'Lưu ảnh đĩa', 'Mạng', 'Giao diện web'], [0], 'Keystone cấp token, quản lý user, project và catalog dịch vụ.'],
+    ['ao', 'Glance trong OpenStack dùng để?', ['Quản lý ảnh (image) máy ảo', 'Quản lý mạng', 'Giám sát', 'Điều phối'], [0], 'Glance lưu và cung cấp các image khởi tạo máy ảo.'],
+    ['ao', 'Neutron trong OpenStack cung cấp gì?', ['Dịch vụ mạng như mạng, subnet, router, floating IP', 'Lưu trữ đối tượng', 'Tính toán', 'Xác thực'], [0], 'Neutron là “networking as a service”.'],
+    ['ao', 'Horizon là gì trong OpenStack?', ['Bảng điều khiển web (dashboard)', 'Cơ sở dữ liệu', 'Hypervisor', 'Dịch vụ DNS'], [0], 'Horizon cho phép quản trị OpenStack qua trình duyệt.'],
+    ['ao', 'Swift trong OpenStack là loại lưu trữ nào?', ['Lưu trữ đối tượng', 'Lưu trữ khối', 'Hệ thống tệp mạng', 'Băng từ'], [0], 'Tương tự Amazon S3.'],
+    ['ao', 'Docker image và container khác nhau thế nào?', ['Image là mẫu chỉ đọc, container là thể hiện đang chạy của image', 'Giống nhau', 'Container là mẫu, image là tiến trình', 'Image là máy ảo'], [0], 'Nhiều container có thể chạy từ cùng một image.'],
+    ['ao', 'Kubernetes chủ yếu dùng để?', ['Điều phối (orchestrate) container ở quy mô lớn', 'Ảo hoá phần cứng', 'Quản lý mật khẩu', 'Biên dịch mã'], [0], 'Tự động triển khai, mở rộng, tự phục hồi cho ứng dụng container.'],
+    ['ao', 'Trong Kubernetes, Pod là gì?', ['Đơn vị triển khai nhỏ nhất gồm một hoặc nhiều container', 'Một máy chủ vật lý', 'Một mạng', 'Một kho image'], [0], 'Các container trong Pod chia sẻ mạng và lưu trữ.'],
+    ['ao', 'Ưu điểm chính của ảo hoá máy chủ là gì? (Chọn 2 đáp án đúng)', ['Tận dụng phần cứng tốt hơn, giảm số máy vật lý', 'Cô lập và dễ sao lưu, di chuyển máy ảo', 'Loại bỏ hoàn toàn chi phí điện', 'Tăng tốc độ CPU gấp đôi'], [0, 1], 'Ảo hoá có overhead nhỏ, không làm CPU nhanh hơn.'],
+    ['ao', 'Overcommit (cấp phát vượt mức) tài nguyên là gì?', ['Cấp cho các máy ảo tổng tài nguyên lớn hơn thực tế vật lý, dựa vào việc không dùng đồng thời', 'Xoá máy ảo thừa', 'Giới hạn CPU', 'Tắt hypervisor'], [0], 'Tăng mật độ nhưng có rủi ro quá tải nếu mọi VM cùng bận.'],
+    ['ao', 'Công cụ nào thường dùng để quản lý máy ảo KVM bằng dòng lệnh hoặc thư viện?', ['libvirt (virsh)', 'regedit', 'diskpart', 'nslookup'], [0], 'libvirt cung cấp API và công cụ virsh để quản lý KVM/QEMU.'],
+    ['ao', 'Định dạng đĩa ảo nào thường dùng với KVM/QEMU?', ['qcow2', 'docx', 'exe', 'iso9660 duy nhất'], [0], 'qcow2 hỗ trợ snapshot và cấp phát mỏng; VMware dùng VMDK, Hyper-V dùng VHDX.'],
+    ['ao', 'Thin provisioning là gì?', ['Chỉ cấp phát dung lượng thực tế khi dữ liệu được ghi', 'Cấp toàn bộ dung lượng ngay', 'Nén dữ liệu', 'Mã hoá ổ đĩa'], [0], 'Tiết kiệm dung lượng nhưng cần theo dõi để không cạn.'],
+    ['ao', 'Dịch vụ điều phối (orchestration) của OpenStack là?', ['Heat', 'Nova', 'Glance', 'Horizon'], [0], 'Heat dùng template để triển khai các tài nguyên theo dạng stack.'],
+    ['ao', 'Máy ảo khác container ở điểm nào về cô lập?', ['VM cô lập mạnh hơn nhờ HĐH khách riêng', 'Container cô lập mạnh hơn VM', 'Cả hai chia sẻ nhân HĐH', 'Không có cô lập'], [0], 'Container chia sẻ nhân nên cô lập yếu hơn, đổi lại nhẹ hơn.'],
+
+    // ---- aws (20)
+    ['aws', 'Dịch vụ AWS nào dùng để phân phối nội dung tĩnh với độ trễ thấp qua mạng lưới các điểm biên?', ['CloudFront', 'EBS', 'RDS', 'Glacier'], [0], 'CloudFront là CDN của AWS.'],
+    ['aws', 'Amazon Route 53 là dịch vụ gì?', ['DNS có độ sẵn sàng cao', 'Cân bằng tải', 'Lưu trữ', 'Giám sát'], [0], 'Route 53 phân giải tên miền và hỗ trợ định tuyến theo sức khoẻ, độ trễ.'],
+    ['aws', 'Elastic Load Balancer (ELB) có chức năng gì?', ['Phân phối lưu lượng đến nhiều instance ở nhiều AZ', 'Sao lưu dữ liệu', 'Cấp địa chỉ IP công cộng cố định', 'Mã hoá đĩa'], [0], 'ELB tăng khả năng chịu lỗi và co giãn.'],
+    ['aws', 'Auto Scaling Group dùng để?', ['Tự động tăng giảm số instance EC2 theo chính sách', 'Tự động sao lưu RDS', 'Tạo VPC', 'Cấp quyền IAM'], [0], 'Dựa trên chỉ số CloudWatch như CPU.'],
+    ['aws', 'Amazon S3 Glacier phù hợp nhất cho?', ['Lưu trữ lưu trữ lâu dài, ít truy cập, giá rẻ', 'Cơ sở dữ liệu giao dịch', 'Ổ đĩa khởi động', 'DNS'], [0], 'Truy xuất có độ trễ; dùng cho archive.'],
+    ['aws', 'Amazon CloudWatch dùng để?', ['Thu thập số liệu, log và tạo cảnh báo', 'Cấp quyền', 'Chạy mã', 'Tạo mạng'], [0], 'Giám sát tài nguyên và ứng dụng.'],
+    ['aws', 'AWS CloudTrail ghi lại điều gì?', ['Các lệnh gọi API và hoạt động trong tài khoản AWS', 'Mức dùng CPU', 'Lưu lượng gói tin', 'Chi phí'], [0], 'Phục vụ kiểm toán và điều tra bảo mật.'],
+    ['aws', 'Elastic IP là gì?', ['Địa chỉ IPv4 công cộng tĩnh có thể gán cho instance', 'IP riêng nội bộ', 'Tên miền', 'Mạng con'], [0], 'Có thể chuyển nhanh sang instance khác khi lỗi.'],
+    ['aws', 'Instance Store khác EBS thế nào?', ['Instance Store là lưu trữ tạm gắn vật lý, mất dữ liệu khi dừng/ngừng instance', 'Instance Store luôn bền vững', 'EBS là tạm thời', 'Giống nhau'], [0], 'EBS là volume bền vững tách rời instance.'],
+    ['aws', 'Mô hình giá EC2 nào rẻ nhất nhưng có thể bị thu hồi bất cứ lúc nào?', ['Spot Instances', 'On-Demand', 'Reserved', 'Dedicated Host'], [0], 'Phù hợp công việc chịu gián đoạn như xử lý lô.'],
+    ['aws', 'Reserved Instances phù hợp khi?', ['Tải ổn định, dùng dài hạn 1–3 năm để giảm chi phí', 'Chạy thử vài giờ', 'Không biết nhu cầu', 'Cần miễn phí'], [0], 'Cam kết dùng đổi lấy giảm giá lớn.'],
+    ['aws', 'VPC Peering dùng để?', ['Kết nối riêng hai VPC để chúng giao tiếp bằng IP riêng', 'Kết nối VPC với Internet', 'Sao lưu VPC', 'Mã hoá'], [0], 'Không bắc cầu (non-transitive).'],
+    ['aws', 'Mục đích của NAT Gateway là gì?', ['Cho phép instance ở subnet private ra Internet nhưng chặn kết nối vào từ ngoài', 'Cho Internet truy cập instance private', 'Cân bằng tải', 'Phân giải DNS'], [0], 'NAT Gateway đặt ở subnet public.'],
+    ['aws', 'Internet Gateway có vai trò?', ['Cho phép giao tiếp giữa VPC và Internet', 'Kết nối VPN', 'Lưu trữ', 'Mã hoá'], [0], 'Subnet public có route 0.0.0.0/0 tới IGW.'],
+    ['aws', 'Security Group và Network ACL khác nhau ở điểm nào? (Chọn 2 đáp án đúng)', ['Security Group là stateful, áp dụng cấp instance', 'Network ACL là stateless, áp dụng cấp subnet', 'Security Group hỗ trợ luật Deny', 'Network ACL chỉ có luật Allow'], [0, 1], 'Security Group chỉ có Allow; NACL có cả Allow và Deny.'],
+    ['aws', 'IAM Role dùng để làm gì?', ['Cấp quyền tạm thời cho dịch vụ hoặc người dùng mà không cần khoá truy cập cố định', 'Lưu mật khẩu', 'Tạo mạng', 'Sao lưu'], [0], 'Instance EC2 nên dùng role thay vì nhúng access key.'],
+    ['aws', 'AWS Direct Connect cung cấp gì?', ['Kết nối mạng riêng chuyên dụng từ trung tâm dữ liệu tới AWS, không đi qua Internet công cộng', 'Kết nối Wi-Fi', 'Dịch vụ DNS', 'VPN qua Internet'], [0], 'Ổn định hơn, băng thông cao hơn VPN.'],
+    ['aws', 'AWS Lambda tính phí dựa trên yếu tố nào?', ['Số lần gọi và thời gian chạy', 'Số máy chủ thuê', 'Dung lượng đĩa cố định', 'Số người dùng'], [0], 'Không phải trả khi không chạy.'],
+    ['aws', 'Amazon DynamoDB là loại cơ sở dữ liệu nào?', ['NoSQL khoá-giá trị/tài liệu được quản lý hoàn toàn', 'Quan hệ SQL', 'Kho dữ liệu cột', 'Hệ thống tệp'], [0], 'Độ trễ mili giây ở quy mô lớn.'],
+    ['aws', 'Amazon RDS Multi-AZ nhằm mục đích?', ['Tăng độ sẵn sàng bằng bản sao đồng bộ ở AZ khác với failover tự động', 'Tăng tốc đọc', 'Giảm chi phí', 'Mã hoá'], [0], 'Read Replica mới dùng để mở rộng đọc.'],
+
+    // ---- ws (20)
+    ['ws', 'Active Directory Domain Services (AD DS) dùng để?', ['Quản lý tập trung người dùng, máy tính và chính sách trong miền', 'Chia sẻ máy in', 'Gửi thư điện tử', 'Sao lưu'], [0], 'Cung cấp xác thực và uỷ quyền tập trung.'],
+    ['ws', 'Domain Controller là gì?', ['Máy chủ lưu CSDL AD và xác thực người dùng miền', 'Máy in', 'Router', 'Switch'], [0], 'Nên có ít nhất hai DC để dự phòng.'],
+    ['ws', 'Công cụ nào dùng để tạo tài khoản người dùng miền?', ['Active Directory Users and Computers', 'Device Manager', 'Disk Management', 'Task Manager'], [0], 'Cũng có thể dùng PowerShell hoặc ADAC.'],
+    ['ws', 'Group Policy (GPO) cho phép?', ['Áp dụng cấu hình và chính sách tập trung cho người dùng và máy tính', 'Sao lưu dữ liệu', 'Cấp IP', 'Phân giải tên'], [0], 'GPO liên kết với site, domain hoặc OU.'],
+    ['ws', 'Organizational Unit (OU) dùng để?', ['Tổ chức đối tượng trong miền và áp dụng GPO hoặc uỷ quyền quản trị', 'Chia ổ đĩa', 'Tạo mạng', 'Cài phần mềm'], [0], 'OU là container logic.'],
+    ['ws', 'Bản ghi DNS loại A dùng để?', ['Ánh xạ tên máy sang địa chỉ IPv4', 'Ánh xạ IP sang tên', 'Chỉ máy chủ thư', 'Bí danh tên'], [0], 'AAAA cho IPv6; PTR cho phân giải ngược; MX cho thư; CNAME là bí danh.'],
+    ['ws', 'Bản ghi PTR dùng cho?', ['Phân giải ngược từ IP sang tên', 'Phân giải tên sang IP', 'Máy chủ thư', 'Bí danh'], [0], 'Nằm trong vùng reverse lookup.'],
+    ['ws', 'Bản ghi MX xác định?', ['Máy chủ nhận thư của miền', 'Địa chỉ IPv6', 'Bí danh', 'Máy chủ tên'], [0], 'MX có độ ưu tiên (preference).'],
+    ['ws', 'Bản ghi CNAME là?', ['Bí danh trỏ một tên đến tên khác', 'Địa chỉ IP', 'Máy chủ thư', 'Phân giải ngược'], [0], 'Không dùng CNAME ở gốc miền theo chuẩn.'],
+    ['ws', 'Quá trình cấp phát địa chỉ DHCP gồm bốn bước theo thứ tự nào?', ['Discover, Offer, Request, Acknowledge', 'Request, Offer, Discover, Acknowledge', 'Offer, Discover, Acknowledge, Request', 'Acknowledge, Request, Offer, Discover'], [0], 'Thường nhớ là DORA.'],
+    ['ws', 'Scope trong DHCP là gì?', ['Dải địa chỉ IP có thể cấp cho máy khách trên một mạng con', 'Một máy chủ', 'Một giao thức', 'Một vùng DNS'], [0], 'Có thể thêm exclusion và reservation.'],
+    ['ws', 'DHCP Reservation dùng để?', ['Luôn cấp cùng một IP cho một địa chỉ MAC cụ thể', 'Chặn máy khách', 'Tăng tốc mạng', 'Mã hoá'], [0], 'Giữ IP cố định mà vẫn quản lý tập trung.'],
+    ['ws', 'DHCP Relay Agent cần thiết khi nào?', ['Khi máy khách và máy chủ DHCP ở các mạng khác nhau', 'Khi dùng IPv6 duy nhất', 'Khi không có mạng', 'Khi dùng Wi-Fi'], [0], 'Chuyển tiếp broadcast DHCP thành unicast tới máy chủ.'],
+    ['ws', 'RRAS (Routing and Remote Access Service) có thể cung cấp?', ['Định tuyến, NAT và VPN truy cập từ xa', 'Chỉ in ấn', 'Chỉ lưu trữ', 'Chỉ DNS'], [0], 'Cho phép Windows Server làm router hoặc VPN server.'],
+    ['ws', 'Giao thức VPN nào sau đây được Windows Server RRAS hỗ trợ?', ['SSTP', 'FTP', 'SMTP', 'POP3'], [0], 'Ngoài SSTP còn có PPTP, L2TP/IPsec, IKEv2.'],
+    ['ws', 'Lệnh nào dùng để xoá cache DNS trên máy khách Windows?', ['ipconfig /flushdns', 'ipconfig /release', 'netstat -an', 'tracert'], [0], 'ipconfig /release giải phóng địa chỉ IP từ DHCP.'],
+    ['ws', 'Công cụ nào kiểm tra phân giải tên DNS?', ['nslookup', 'diskpart', 'regedit', 'sfc'], [0], 'Cũng có Resolve-DnsName trong PowerShell.'],
+    ['ws', 'Cấu trúc logic của AD từ lớn đến nhỏ là?', ['Forest > Tree > Domain > OU', 'OU > Domain > Tree > Forest', 'Domain > Forest > OU > Tree', 'Tree > Forest > OU > Domain'], [0], 'Forest là ranh giới bảo mật cao nhất.'],
+    ['ws', 'Vai trò FSMO nào chỉ có một trong toàn forest? (Chọn 2 đáp án đúng)', ['Schema Master', 'Domain Naming Master', 'PDC Emulator', 'RID Master'], [0, 1], 'PDC Emulator và RID Master có một cho mỗi miền; Schema Master và Domain Naming Master một cho mỗi forest.'],
+    ['ws', 'Máy trạm muốn gia nhập miền cần cấu hình DNS trỏ đến đâu?', ['Máy chủ DNS của miền (thường là Domain Controller)', 'DNS công cộng bất kỳ', 'Không cần DNS', 'Địa chỉ broadcast'], [0], 'AD dựa vào bản ghi SRV trong DNS để định vị DC.'],
+
+    // ---- bm (20)
+    ['bm', 'MFA (xác thực đa yếu tố) nâng cao bảo mật bằng cách nào?', ['Yêu cầu thêm yếu tố ngoài mật khẩu như mã OTP hoặc khoá phần cứng', 'Dùng mật khẩu dài hơn', 'Tắt tài khoản', 'Mã hoá ổ đĩa'], [0], 'Giảm rủi ro khi mật khẩu bị lộ.'],
+    ['bm', 'Mã hoá dữ liệu “at rest” và “in transit” khác nhau thế nào?', ['At rest: dữ liệu lưu trữ; in transit: dữ liệu đang truyền qua mạng', 'At rest: đang truyền; in transit: lưu trữ', 'Giống nhau', 'Chỉ áp dụng cho email'], [0], 'Nên bật cả hai: ví dụ KMS/EBS encryption và TLS.'],
+    ['bm', 'Nguyên tắc đặc quyền tối thiểu (least privilege) là?', ['Chỉ cấp quyền cần thiết để thực hiện công việc', 'Cấp toàn quyền admin', 'Không cấp quyền', 'Chia sẻ tài khoản'], [0], 'Giảm bề mặt tấn công và thiệt hại khi bị xâm nhập.'],
+    ['bm', 'Tấn công DDoS nhằm mục đích gì?', ['Làm quá tải dịch vụ khiến người dùng hợp lệ không truy cập được', 'Đánh cắp mật khẩu qua email', 'Mã hoá dữ liệu đòi tiền chuộc', 'Cài phần mềm gián điệp'], [0], 'Có thể giảm nhẹ bằng CDN, WAF, AWS Shield.'],
+    ['bm', 'AWS WAF bảo vệ khỏi?', ['Các tấn công tầng ứng dụng web như SQL injection và XSS', 'Mất điện', 'Lỗi ổ đĩa', 'Sai cấu hình DNS'], [0], 'WAF lọc yêu cầu HTTP/HTTPS theo luật.'],
+    ['bm', 'Ransomware là gì?', ['Mã độc mã hoá dữ liệu và đòi tiền chuộc để giải mã', 'Phần mềm quảng cáo', 'Tường lửa', 'Công cụ sao lưu'], [0], 'Phòng ngừa bằng sao lưu offline và vá lỗi.'],
+    ['bm', 'Quy tắc sao lưu 3-2-1 nghĩa là?', ['3 bản sao, 2 loại phương tiện, 1 bản ở nơi khác', '3 ngày, 2 giờ, 1 phút', '3 máy chủ, 2 mạng, 1 ổ', 'Không có ý nghĩa'], [0], 'Tăng khả năng phục hồi khi có sự cố.'],
+    ['bm', 'Phishing là gì?', ['Lừa người dùng cung cấp thông tin nhạy cảm qua email hoặc trang giả mạo', 'Tấn công vật lý', 'Lỗi phần cứng', 'Vá lỗi'], [0], 'Đào tạo nhận thức và MFA giúp giảm rủi ro.'],
+    ['bm', 'Dịch vụ AWS nào quản lý khoá mã hoá?', ['AWS KMS', 'Route 53', 'SQS', 'CloudFront'], [0], 'KMS tạo, lưu và kiểm soát khoá.'],
+    ['bm', 'Công cụ AWS nào giúp xem và dự báo chi phí theo thời gian?', ['AWS Cost Explorer', 'AWS Glue', 'Amazon SES', 'AWS Snowball'], [0], 'Budgets để đặt ngân sách và cảnh báo.'],
+    ['bm', 'AWS Budgets cho phép?', ['Đặt ngân sách và nhận cảnh báo khi chi phí vượt ngưỡng', 'Tự động mua instance', 'Sao lưu', 'Cấp quyền'], [0], 'Giúp tránh bất ngờ về hoá đơn.'],
+    ['bm', 'Tuân thủ (compliance) như GDPR, HIPAA, ISO 27001 liên quan đến?', ['Yêu cầu pháp lý và tiêu chuẩn về bảo vệ dữ liệu và an ninh', 'Tốc độ mạng', 'Giao diện người dùng', 'Giá thuê'], [0], 'Chọn nhà cung cấp có chứng nhận phù hợp.'],
+    ['bm', 'Data residency (nơi lưu trữ dữ liệu) quan trọng vì?', ['Luật có thể yêu cầu dữ liệu nằm trong một quốc gia hoặc khu vực nhất định', 'Ảnh hưởng đến màu giao diện', 'Làm tăng RAM', 'Không quan trọng'], [0], 'Chọn region phù hợp với quy định.'],
+    ['bm', 'Rủi ro “insider threat” là gì?', ['Mối đe doạ từ người trong tổ chức có quyền truy cập hợp lệ', 'Tấn công từ nước ngoài', 'Lỗi phần cứng', 'Thiên tai'], [0], 'Giảm bằng phân quyền, ghi log, giám sát.'],
+    ['bm', 'Tường lửa (firewall) hoạt động như thế nào?', ['Lọc lưu lượng vào ra theo luật được cấu hình', 'Tăng tốc mạng', 'Mã hoá ổ đĩa', 'Sao lưu dữ liệu'], [0], 'Security Group và NACL là dạng tường lửa ảo.'],
+    ['bm', 'Biện pháp nào giúp bảo vệ khoá truy cập (access key) của AWS? (Chọn 2 đáp án đúng)', ['Không nhúng khoá vào mã nguồn công khai', 'Xoay vòng khoá định kỳ', 'Chia sẻ khoá qua chat', 'Dùng chung một khoá cho mọi người'], [0, 1], 'Ưu tiên IAM Role và Secrets Manager.'],
+    ['bm', 'AWS Secrets Manager dùng để?', ['Lưu và xoay vòng bí mật như mật khẩu CSDL và khoá API', 'Giám sát CPU', 'Tạo mạng', 'Phân phối nội dung'], [0], 'Tránh để mật khẩu trong mã.'],
+    ['bm', 'Penetration test (kiểm thử xâm nhập) là?', ['Mô phỏng tấn công có uỷ quyền để tìm lỗ hổng', 'Sao lưu', 'Tăng tốc hệ thống', 'Xoá log'], [0], 'Cần được nhà cung cấp cho phép trước khi thực hiện.'],
+    ['bm', 'Tag tài nguyên (resource tagging) giúp gì cho quản lý chi phí?', ['Phân bổ chi phí theo dự án, phòng ban', 'Tăng tốc độ', 'Mã hoá', 'Sao lưu'], [0], 'Gắn thẻ nhất quán cho phép báo cáo chi phí chi tiết.'],
+    ['bm', 'Biện pháp nào giảm chi phí cho tải công việc không liên tục?', ['Tắt hoặc lập lịch dừng tài nguyên ngoài giờ làm việc', 'Chạy 24/7', 'Mua instance lớn hơn', 'Tắt giám sát'], [0], 'Dừng instance dev/test ban đêm tiết kiệm đáng kể.']
+  ];
+  // Xáo vị trí đáp án đúng theo id để không luôn là phương án đầu tiên.
+  const K = 'abcdef', start = 242;
+  N.forEach(([topic, q, opts, ans, ex], i) => {
+    const n = opts.length, sh = (i * 7 + 3) % n, idx = opts.map((_, j) => j);
+    const ord = idx.map(j => (j + sh) % n);          // ord[p] = chỉ số gốc ở vị trí p
+    const o2 = ord.map(j => opts[j]), a2 = ans.map(a => ord.indexOf(a)).sort((x, y) => x - y);
+    window.REVIEW_Q.push({ id: start + i, q, ex, opts: o2.map((t, j) => ({ k: K[j], t })), ans: a2.map(j => K[j]), multi: a2.length > 1, topic, rv: 1 });
+  });
+})();

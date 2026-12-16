@@ -382,7 +382,7 @@ function vExam() {
       ${topicPicker('<span class="muted sm" style="font-weight:400">(thi toàn môn hoặc chỉ các chủ đề đã chọn)</span>')}
       <div class="grid g2"><div class="field"><label for="ec">Số câu hỏi (tối đa ${max})</label><div class="num"><input id="ec" type="number" min="1" max="${max}" value="${cnt}"><span class="muted sm">câu</span></div></div>
       <div class="field"><label for="em">Thời gian làm bài</label><div class="num"><input id="em" type="number" min="5" max="300" value="${st.examMin}"><span class="muted sm">phút</span></div></div></div>
-      <div class="switch"><div><b>Phân bổ đều theo chủ đề</b><div class="muted sm">Mỗi chủ đề có số câu gần bằng nhau trong đề (tắt = ngẫu nhiên hoàn toàn)</div></div><button class="tg ${st.examBal ? 'on' : ''}" data-a="tg" data-k="examBal" role="switch" aria-checked="${st.examBal}" aria-label="Phân bổ đều"></button></div>
+      <div class="switch"><div><b>Phân bổ đều theo chủ đề</b><div class="muted sm">Các chủ đề có số câu gần bằng nhau (riêng AWS & mạng ít hơn) (tắt = ngẫu nhiên hoàn toàn)</div></div><button class="tg ${st.examBal ? 'on' : ''}" data-a="tg" data-k="examBal" role="switch" aria-checked="${st.examBal}" aria-label="Phân bổ đều"></button></div>
       <div class="switch"><div><b>Sắp câu từ dễ đến khó</b><div class="muted sm">Làm câu dễ trước để lấy điểm chắc, câu khó để sau</div></div><button class="tg ${st.examSort ? 'on' : ''}" data-a="tg" data-k="examSort" role="switch" aria-checked="${st.examSort}" aria-label="Sắp dễ đến khó"></button></div>
       <div class="switch"><div><b>Xáo trộn đáp án</b><div class="muted sm">Thứ tự A–D thay đổi ở mỗi lần làm</div></div><button class="tg ${st.shuffle ? 'on' : ''}" data-a="tg-shuffle" role="switch" aria-checked="${st.shuffle}" aria-label="Xáo trộn đáp án"></button></div></div>
       <div class="card"><h2>${ic('alert')} Quy chế</h2><ul class="rules"><li>Đề gồm câu hỏi chọn ngẫu nhiên từ ${TSEL.size ? TSEL.size + ' chủ đề đã chọn' : 'toàn bộ ngân hàng'} (${max} câu).</li><li>Kết quả có thống kê từng chủ đề để biết phần nào cần ôn.</li><li>Có thể đánh dấu câu và quay lại chỉnh sửa tới khi nộp.</li><li>Hết giờ bài thi sẽ tự động nộp.</li><li>Điểm đạt: từ ${st.pass}/10.</li><li>Câu đã thi sẽ không xuất hiện lại cho tới khi thi hết cả ${TSEL.size ? 'các chủ đề đã chọn' : 'ngân hàng'} (còn ${scoped().filter(q => !(S.examUsed || {})[q.id]).length}/${max} câu chưa thi).</li><li>Tiến độ được lưu — tải lại trang không mất bài.</li></ul>
@@ -785,8 +785,15 @@ function replaceThen(fn) {
 /* Lấy cnt câu, chia đều theo chủ đề (vòng tròn) rồi xáo trộn. */
 function pickBalanced(pool, cnt) {
   const g = {}; shuf(pool.map(q => q)).forEach(q => (g[q.topic] = g[q.topic] || []).push(q.id));
-  const lists = shuf(Object.values(g)), out = [];
-  while (out.length < cnt && lists.some(l => l.length)) lists.forEach(l => { if (l.length && out.length < cnt) out.push(l.shift()); });
+  // Trọng số theo chủ đề (t.w, mặc định 1): chủ đề trọng số thấp được chọn ít câu hơn.
+  const ks = shuf(Object.keys(g)), n = {}, out = [], w = k => (topicOf(k) && topicOf(k).w) || 1;
+  ks.forEach(k => { n[k] = 0; });
+  while (out.length < cnt) {
+    let best = null;
+    ks.forEach(k => { if (g[k].length && (best === null || n[k] / w(k) < n[best] / w(best))) best = k; });
+    if (best === null) break;
+    out.push(g[best].shift()); n[best]++;
+  }
   return shuf(out);
 }
 function startPracticeFrom(f) {
